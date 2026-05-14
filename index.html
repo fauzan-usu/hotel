@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HotelPro — Sistem Manajemen Hotel</title>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║           HotelPro — Sistem Manajemen Hotel v1.0            ║
+  ║                                                              ║
+  ║  Dibuat oleh  : [Nama Anda / Username GitHub Anda]          ║
+  ║  Lisensi      : MIT License — Gratis untuk digunakan        ║
+  ║  Repository   : https://github.com/[username]/hotelpro      ║
+  ║  Deskripsi    : Sistem manajemen hotel berbasis web          ║
+  ║                 tanpa backend, murni HTML/CSS/JS             ║
+  ║                                                              ║
+  ║  Fitur Utama:                                               ║
+  ║  • 6 Peran pengguna (Pemilik, Manajer, Admin, Kasir,        ║
+  ║    Housekeeping, Keuangan)                                   ║
+  ║  • Manajemen kamar & reservasi                              ║
+  ║  • Sistem otorisasi diskon                                   ║
+  ║  • Modul keuangan (pendapatan & pengeluaran)                ║
+  ║  • Laporan laba rugi                                         ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════ LOGIN SCREEN ══════════════ -->
+  <div id="login-screen" class="screen active">
+    <div class="login-bg">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="brand-icon">H</div>
+          <h1>HotelPro</h1>
+          <p>Sistem Manajemen Hotel Profesional</p>
+        </div>
+        <div class="login-form">
+          <div class="form-group">
+            <label>Pilih Akun</label>
+            <select id="login-user-select"></select>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')doLogin()">
+          </div>
+          <div id="login-error" class="error-msg hidden"></div>
+          <button class="btn-primary full-width" onclick="doLogin()">Masuk ke Sistem</button>
+        </div>
+        <div class="login-demo">
+          <p>Semua akun demo menggunakan password <strong>1234</strong></p>
+        </div>
+      </div>
+      <!-- Watermark login -->
+      <div class="login-watermark">
+        HotelPro v1.0 &nbsp;·&nbsp; MIT License &nbsp;·&nbsp; Free & Open Source
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MAIN APP ══════════════ -->
+  <div id="main-app" class="screen">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon-sm">H</div>
+        <span>HotelPro</span>
+      </div>
+      <div class="user-badge" id="sidebar-user-badge"></div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-logout" onclick="doLogout()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
+        </button>
+        <div class="app-watermark">HotelPro v1.0 · MIT License</div>
+      </div>
+    </aside>
+    <main class="content" id="main-content"></main>
+  </div>
+
+</div>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script src="database.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
