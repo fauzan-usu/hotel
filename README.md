@@ -237,7 +237,7 @@ Pull request, issue, dan saran sangat disambut! Proyek ini dibuat untuk komunita
 ## 👨‍💻 Dibuat Oleh
 
 **[Nama Anda]**
-- GitHub: [@username](https://github.com/username)
+- GitHub: [@fauzan-usu](https://github.com/fauzan-usu)
 
 ---
 
